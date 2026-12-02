@@ -1,0 +1,83 @@
+
+export const skillGroups = [
+  {
+    id: 'programming',
+    title: 'Programming',
+    filterLabel: 'Programming',
+    icon: 'code',
+    description: 'Lập trình và xử lý dữ liệu.',
+    skills: [
+      'Python',
+      'C',
+      'C++',
+      'JavaScript',
+      'SQL',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI & Machine Learning',
+    filterLabel: 'AI / ML',
+    icon: 'brain',
+    description: 'Nghiên cứu các thuật toán học máy và học tăng cường.',
+    skills: [
+      'Machine Learning',
+      'Reinforcement Learning',
+      'TD3',
+      'Data Analysis',
+    ],
+  },
+  {
+    id: 'robotics',
+    title: 'Robotics & Control',
+    filterLabel: 'Robotics',
+    icon: 'robot',
+    description: 'Mô hình hóa và điều khiển hệ thống robot.',
+    skills: [
+      'Robot Kinematics',
+      'Control Systems',
+      'Trajectory Tracking',
+      'Quadruped Robotics',
+    ],
+  },
+  {
+    id: 'simulation',
+    title: 'Simulation & Engineering',
+    filterLabel: 'Simulation',
+    icon: 'simulation',
+    description: 'Mô phỏng, thiết kế và phân tích hệ thống.',
+    skills: [
+      'MATLAB',
+      'Simulink',
+      'Simscape',
+      'SolidWorks',
+    ],
+  },
+  {
+    id: 'embedded',
+    title: 'Embedded Systems',
+    filterLabel: 'Embedded',
+    icon: 'chip',
+    description: 'Lập trình vi điều khiển và tích hợp phần cứng.',
+    skills: [
+      'ESP32',
+      'UART',
+      'Servo Control',
+    ],
+  },
+  {
+    id: 'web',
+    title: 'Web Development',
+    filterLabel: 'Web',
+    icon: 'web',
+    description: 'Phát triển ứng dụng web và giao diện tương tác.',
+    skills: [
+      'HTML',
+      'CSS',
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'Git & GitHub',
+    ],
+  },
+];

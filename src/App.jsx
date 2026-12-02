@@ -4,6 +4,8 @@ import { projects } from './data/projects.js';
 
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import Skills from './components/Skills.jsx';
+import Education from './components/Education.jsx';
 import TagFilter from './components/TagFilter.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import ContactForm from './components/ContactForm.jsx';
@@ -40,9 +42,20 @@ export default function App() {
 
       <main className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 
+        {/* HERO */}
+
         <Hero />
 
+        {/* SKILLS */}
+
+        <Skills />
+
+        {/* EDUCATION */}
+
+        <Education />
+
         {/* PROJECTS */}
+
         <section
           id="projects"
           className="scroll-mt-24 py-14 sm:py-16"
@@ -63,6 +76,7 @@ export default function App() {
         </section>
 
         {/* GITHUB REPOSITORIES */}
+
         <section
           id="repos"
           className="scroll-mt-24 py-14 sm:py-16"
@@ -77,6 +91,7 @@ export default function App() {
         </section>
 
         {/* CONTACT */}
+
         <section
           id="contact"
           className="scroll-mt-24 py-14 sm:py-16"
