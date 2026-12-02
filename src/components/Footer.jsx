@@ -3,24 +3,23 @@ import { useLanguage } from '../context/LanguageContext.js';
 
 const cvAvailable = false;
 
-const navItems = [
-  { id: 'home', vi: 'Giới thiệu', en: 'About' },
-  { id: 'education', vi: 'Học vấn', en: 'Education' },
-  { id: 'skills', vi: 'Kỹ năng', en: 'Skills' },
-  { id: 'projects', vi: 'Dự án', en: 'Projects' },
-  { id: 'repos', vi: 'GitHub', en: 'GitHub' },
-  { id: 'contact', vi: 'Liên hệ', en: 'Contact' },
-];
+const links = {
+  github: 'https://github.com/25thang9',
+  linkedin: 'https://www.linkedin.com/in/th%E1%BA%A3o-v%C5%A9-434aa7296/',
+  email: 'vuthithanhthao25@gmail.com',
+};
 
-const socialClass = `
-  inline-flex items-center gap-2
+const iconClass = `
+  inline-flex h-11 w-11
+  items-center justify-center
   rounded-xl border border-brand-200
-  bg-brand-50 px-4 py-2.5
-  text-sm font-medium text-brand-700
+  bg-brand-50 text-brand-700
   transition-all duration-300
   hover:-translate-y-1
   hover:border-brand-400
   hover:shadow-md
+  focus-visible:outline-2
+  focus-visible:outline-brand-500
   dark:border-brand-800/70
   dark:bg-brand-900/25
   dark:text-brand-300
@@ -47,9 +46,23 @@ function FooterIcon({ name }) {
         </>
       )}
 
+      {name === 'linkedin' && (
+        <>
+          <rect x="3" y="8" width="4" height="13" />
+          <circle cx="5" cy="4" r="2" />
+          <path d="M11 21V8h4v2a4 4 0 0 1 7 3v8h-4v-7a2 2 0 0 0-4 0v7Z" />
+        </>
+      )}
+
       {name === 'mail' && (
         <>
-          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <rect
+            x="3"
+            y="5"
+            width="18"
+            height="14"
+            rx="2"
+          />
           <path d="m3 7 9 6 9-6" />
         </>
       )}
@@ -59,6 +72,13 @@ function FooterIcon({ name }) {
           <path d="M12 3v12" />
           <path d="m7 10 5 5 5-5" />
           <path d="M4 16v4h16v-4" />
+        </>
+      )}
+
+      {name === 'location' && (
+        <>
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
         </>
       )}
     </svg>
@@ -78,11 +98,13 @@ function ReactIcon() {
         strokeWidth="1"
       >
         <ellipse rx="11" ry="4.5" />
+
         <ellipse
           rx="11"
           ry="4.5"
           transform="rotate(60)"
         />
+
         <ellipse
           rx="11"
           ry="4.5"
@@ -90,10 +112,7 @@ function ReactIcon() {
         />
       </g>
 
-      <circle
-        r="2"
-        fill="currentColor"
-      />
+      <circle r="2" fill="currentColor" />
     </svg>
   );
 }
@@ -118,131 +137,117 @@ export default function Footer() {
         dark:bg-slate-950/80
       "
     >
-      <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-        <div className="grid gap-10 pb-9 md:grid-cols-[1.5fr_1fr_1fr]">
-
+        <div
+          className="
+            flex flex-col items-center
+            justify-between gap-6 py-7
+            text-center
+            sm:flex-row sm:text-left
+          "
+        >
           <div>
             <a
               href="#home"
               className="
-                mb-4 inline-flex items-center gap-2
-                text-2xl font-bold tracking-widest
+                inline-flex items-center gap-2
+                text-xl font-bold
                 text-brand-700
                 transition-colors
                 hover:text-pink-500
                 dark:text-brand-300
               "
             >
-              ✦ VTTT
+              ✦ {name}
             </a>
 
-            <h3 className="mb-2 text-lg font-semibold text-slate-800 dark:text-slate-100">
-              {name}
-            </h3>
-
-            <p className="max-w-xs text-sm leading-7 text-slate-500 dark:text-slate-400">
-              Robotics · Artificial Intelligence ·
-              Machine Learning
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Robotics · AI · Machine Learning
             </p>
 
-            <div className="mt-4 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-brand-500 motion-safe:animate-pulse" />
-
-              <span className="text-xs text-brand-700 dark:text-brand-300">
-                {t(
-                  'Không ngừng học hỏi và phát triển',
-                  'Always learning and growing'
-                )}
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
-              {t('Điều hướng', 'Navigation')}
-            </h3>
-
-            <nav
-              aria-label={t(
-                'Điều hướng cuối trang',
-                'Footer navigation'
-              )}
+            <p
+              className="
+                mt-2 flex items-center
+                justify-center gap-1.5
+                text-xs text-slate-500
+                sm:justify-start
+                dark:text-slate-400
+              "
             >
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
-                {navItems.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="
-                        text-sm text-slate-600
-                        transition-colors
-                        hover:text-brand-700
-                        dark:text-slate-400
-                        dark:hover:text-brand-300
-                      "
-                    >
-                      {t(item.vi, item.en)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+              <FooterIcon name="location" />
+
+              {t(
+                'TP. Hồ Chí Minh, Việt Nam',
+                'Ho Chi Minh City, Vietnam'
+              )}
+            </p>
           </div>
 
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
-              {t('Kết nối', 'Connect')}
-            </h3>
+          <div className="flex flex-wrap items-center justify-center gap-3">
 
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://github.com/25thang9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={socialClass}
-              >
-                <FooterIcon name="github" />
-                GitHub
-              </a>
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub"
+              aria-label="GitHub"
+              className={iconClass}
+            >
+              <FooterIcon name="github" />
+            </a>
 
-              <a
-                href="#contact"
-                className={socialClass}
-              >
-                <FooterIcon name="mail" />
-                {t('Liên hệ', 'Contact')}
-              </a>
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="LinkedIn"
+              aria-label="LinkedIn"
+              className={iconClass}
+            >
+              <FooterIcon name="linkedin" />
+            </a>
 
-              {cvAvailable && (
-                <a
-                  href={`${import.meta.env.BASE_URL}cv.pdf`}
-                  download="Cinderella-Vu-CV.pdf"
-                  className={socialClass}
-                >
-                  <FooterIcon name="download" />
-                  {t('Tải CV', 'Download CV')}
-                </a>
+            <a
+              href={`mailto:${links.email}`}
+              title={links.email}
+              aria-label={t(
+                'Gửi email',
+                'Send email'
               )}
-            </div>
+              className={iconClass}
+            >
+              <FooterIcon name="mail" />
+            </a>
+
+            {cvAvailable && (
+              <a
+                href={`${import.meta.env.BASE_URL}cv.pdf`}
+                download="Cinderella-Vu-CV.pdf"
+                title={t('Tải CV', 'Download CV')}
+                aria-label={t(
+                  'Tải CV',
+                  'Download CV'
+                )}
+                className={iconClass}
+              >
+                <FooterIcon name="download" />
+              </a>
+            )}
           </div>
         </div>
 
         <div
           className="
             flex flex-col items-center
-            justify-between gap-4
+            justify-between gap-3
             border-t border-brand-100
-            py-6 sm:flex-row
+            py-4 sm:flex-row
             dark:border-brand-900/50
           "
         >
-          <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-            © {year} {name}.{' '}
-            {t(
-              'Bảo lưu mọi quyền.',
-              'All rights reserved.'
-            )}
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            © {year} {name}
           </p>
 
           <div className="flex items-center gap-2">
