@@ -14,8 +14,8 @@ export default function TagFilter({
         aria-pressed={activeTag === 'all'}
         className={
           activeTag === 'all'
-            ? `${baseClass} border-teal-700 bg-teal-700 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-slate-950`
-            : `${baseClass} border-stone-200 bg-white text-teal-800 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-700 dark:bg-slate-900 dark:text-teal-300 dark:hover:border-slate-600 dark:hover:bg-slate-800`
+            ? `${baseClass} border-brand-700 bg-brand-700 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-slate-950`
+            : `${baseClass} border-stone-200 bg-white text-brand-800 hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:text-brand-300 dark:hover:border-slate-600 dark:hover:bg-slate-800`
         }
       >
         Tất cả
@@ -29,8 +29,8 @@ export default function TagFilter({
           aria-pressed={activeTag === tag}
           className={
             activeTag === tag
-              ? `${baseClass} border-teal-700 bg-teal-700 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-slate-950`
-              : `${baseClass} border-stone-200 bg-white text-teal-800 hover:border-teal-300 hover:bg-teal-50 dark:border-slate-700 dark:bg-slate-900 dark:text-teal-300 dark:hover:border-slate-600 dark:hover:bg-slate-800`
+              ? `${baseClass} border-brand-700 bg-brand-700 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-slate-950`
+              : `${baseClass} border-stone-200 bg-white text-brand-800 hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:bg-slate-900 dark:text-brand-300 dark:hover:border-slate-600 dark:hover:bg-slate-800`
           }
         >
           {tag}

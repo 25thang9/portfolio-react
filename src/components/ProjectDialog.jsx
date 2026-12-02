@@ -25,12 +25,12 @@ export function ProjectDialog({ project, onClose }) {
         <div className="p-6 sm:p-8">
           <h2
             id="dlg-title"
-            className="text-3xl font-extrabold tracking-tight text-teal-700 dark:text-teal-300"
+            className="text-3xl font-extrabold tracking-tight text-brand-700 dark:text-brand-300"
           >
             {project.title}
           </h2>
 
-          <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-teal-500 to-cyan-300" />
+          <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-cyan-300" />
 
           <p className="mt-6 text-base leading-8 text-slate-600 dark:text-slate-300">
             {project.description}
@@ -40,7 +40,7 @@ export function ProjectDialog({ project, onClose }) {
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-1 text-sm font-bold text-teal-800 dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300"
+                className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-1 text-sm font-bold text-brand-800 dark:border-slate-700 dark:bg-slate-800 dark:text-brand-300"
               >
                 {tag}
               </li>

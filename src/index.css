@@ -1,11 +1,19 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-50: #dcf4ef;
-  --color-brand-500: #49d9cd;
-  --color-brand-700: #0f8a80;
+  --color-brand-50: #faf0fc;
+  --color-brand-100: #f5e1fa;
+  --color-brand-200: #edc8f5;
+  --color-brand-300: #e2b0f1;
+  --color-brand-400: #d58cde;
+  --color-brand-500: #d8a4ee;
+  --color-brand-600: #b65ac5;
+  --color-brand-700: #913b9b;
+  --color-brand-800: #762d82;
+  --color-brand-900: #54205e;
 }
 
 * {
@@ -19,4 +27,200 @@ html {
 
 body {
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background-color: #e2b0f1;
+  color: #54205e;
+}
+
+/* =============================
+   STARRY NIGHT BACKGROUND
+============================= */
+
+.star-background {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dark .star-background {
+  display: block;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 15%,
+      rgba(147, 51, 234, 0.16),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(236, 72, 153, 0.12),
+      transparent 45%
+    );
+}
+
+.dark main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small twinkling stars */
+
+.night-star {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px currentColor,
+    0 0 10px currentColor;
+
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.05;
+    transform: scale(0.5);
+  }
+
+  40% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.7);
+  }
+
+  65% {
+    opacity: 0.65;
+    transform: scale(1.1);
+  }
+}
+
+/* Four-point sparkle stars */
+
+.sparkle-star::before,
+.sparkle-star::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 100%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.sparkle-star::before {
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-star::after {
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle-star {
+  animation-name: sparkle;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.05;
+    transform: scale(0.2) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(20deg);
+  }
+}
+
+/* Shooting stars */
+
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  border-radius: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d8b4fe,
+    #ffffff
+  );
+
+  filter: drop-shadow(0 0 6px #e9d5ff);
+
+  opacity: 0;
+  animation: shooting 8s linear infinite;
+}
+
+.shooting-star-1 {
+  top: 5%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.shooting-star-2 {
+  top: 15%;
+  left: 55%;
+  animation-delay: 2.5s;
+}
+
+.shooting-star-3 {
+  top: 35%;
+  left: 5%;
+  animation-delay: 5s;
+}
+
+@keyframes shooting {
+  0%, 65% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(35deg);
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0;
+    transform:
+      translate(550px, 385px)
+      rotate(35deg);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .night-star {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .shooting-star {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

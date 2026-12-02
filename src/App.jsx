@@ -1,18 +1,22 @@
+
 import { useState } from 'react';
 import { projects } from './data/projects.js';
+
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import TagFilter from './components/TagFilter.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import { GitHubRepos } from './components/GitHubRepos.jsx';
+import StarBackground from './components/StarBackground.jsx';
+
 import './index.css';
 
 const sectionTitleClass =
-  'mb-6 text-3xl font-semibold tracking-tight text-teal-700 dark:text-teal-300';
+  'mb-6 text-3xl font-semibold tracking-tight text-brand-700 dark:text-brand-300';
 
 const sectionLineClass =
-  'mb-8 h-1 w-16 rounded-full bg-gradient-to-r from-teal-500 to-cyan-300';
+  'mb-8 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300';
 
 export default function App() {
   const [activeTag, setActiveTag] = useState('all');
@@ -30,11 +34,15 @@ export default function App() {
 
   return (
     <>
+      <StarBackground />
+
       <Header />
 
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+
         <Hero />
 
+        {/* PROJECTS */}
         <section
           id="projects"
           className="scroll-mt-24 py-14 sm:py-16"
@@ -54,6 +62,7 @@ export default function App() {
           <ProjectList projects={shown} />
         </section>
 
+        {/* GITHUB REPOSITORIES */}
         <section
           id="repos"
           className="scroll-mt-24 py-14 sm:py-16"
@@ -67,6 +76,7 @@ export default function App() {
           <GitHubRepos username="25thang9" />
         </section>
 
+        {/* CONTACT */}
         <section
           id="contact"
           className="scroll-mt-24 py-14 sm:py-16"
@@ -85,6 +95,7 @@ export default function App() {
             <ContactForm />
           </div>
         </section>
+
       </main>
     </>
   );

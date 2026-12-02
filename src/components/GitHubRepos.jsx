@@ -37,7 +37,7 @@ export function GitHubRepos({ username }) {
             href={repo.html_url}
             target="_blank"
             rel="noreferrer"
-            className="text-lg font-extrabold text-teal-700 underline-offset-4 hover:underline dark:text-teal-300"
+            className="text-lg font-extrabold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
           >
             {repo.name}
           </a>
@@ -48,7 +48,7 @@ export function GitHubRepos({ username }) {
 
           <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
             {repo.language && (
-              <span className="rounded-xl bg-brand-50 px-3 py-1 text-teal-800 dark:bg-slate-800 dark:text-teal-300">
+              <span className="rounded-xl bg-brand-50 px-3 py-1 text-brand-800 dark:bg-slate-800 dark:text-brand-300">
                 {repo.language}
               </span>
             )}

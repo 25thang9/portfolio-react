@@ -22,7 +22,7 @@ export default function ProjectCard({ project, onOpen }) {
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-lg border border-stone-300 px-2 py-1 text-sm font-medium text-teal-700 dark:border-slate-600 dark:text-teal-300"
+            className="rounded-lg border border-stone-300 px-2 py-1 text-sm font-medium text-brand-700 dark:border-slate-600 dark:text-brand-300"
           >
             {tag}
           </li>
