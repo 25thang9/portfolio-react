@@ -50,8 +50,6 @@ const iconPaths = {
   ],
 };
 
-/* SKILL ICON */
-
 function SkillIcon({ name }) {
   return (
     <svg
@@ -71,8 +69,6 @@ function SkillIcon({ name }) {
   );
 }
 
-/* SKILL CARD */
-
 function SkillCard({ group }) {
   return (
     <article
@@ -83,8 +79,7 @@ function SkillCard({ group }) {
         bg-white p-6 shadow-sm
         transition-all duration-300
         hover:-translate-y-1.5
-        hover:border-brand-300
-        hover:shadow-xl
+        hover:border-brand-300 hover:shadow-xl
         dark:border-brand-900/50
         dark:bg-slate-900/85
         dark:hover:border-brand-500
@@ -92,8 +87,6 @@ function SkillCard({ group }) {
         motion-reduce:transform-none
       "
     >
-      {/* Decorative glow */}
-
       <div
         aria-hidden="true"
         className="
@@ -104,8 +97,6 @@ function SkillCard({ group }) {
           dark:bg-brand-800/20
         "
       />
-
-      {/* Category icon */}
 
       <div
         className="
@@ -125,45 +116,24 @@ function SkillCard({ group }) {
         <SkillIcon name={group.icon} />
       </div>
 
-      {/* Category title */}
-
-      <h3
-        className="
-          relative mb-2 text-xl
-          font-bold text-slate-800
-          dark:text-slate-100
-        "
-      >
+      <h3 className="relative mb-2 text-xl font-bold text-slate-800 dark:text-slate-100">
         {group.title}
       </h3>
 
-      {/* Description */}
-
-      <p
-        className="
-          relative mb-5 text-sm
-          leading-6 text-slate-500
-          dark:text-slate-400
-        "
-      >
+      <p className="relative mb-5 text-sm leading-6 text-slate-500 dark:text-slate-400">
         {group.description}
       </p>
-
-      {/* Technology tags */}
 
       <div className="relative mt-auto flex flex-wrap gap-2">
         {group.skills.map((skill) => (
           <span
             key={skill}
             className="
-              rounded-lg border
-              border-brand-100
+              rounded-lg border border-brand-100
               bg-brand-50 px-3 py-1.5
-              text-xs font-medium
-              text-brand-800
+              text-xs font-medium text-brand-800
               transition-colors
-              hover:border-brand-400
-              hover:bg-brand-200
+              hover:border-brand-400 hover:bg-brand-200
               dark:border-brand-800/50
               dark:bg-brand-900/25
               dark:text-brand-200
@@ -177,8 +147,6 @@ function SkillCard({ group }) {
     </article>
   );
 }
-
-/* SKILLS & TECHNOLOGIES SECTION */
 
 export default function Skills() {
   const [activeGroup, setActiveGroup] = useState('all');
@@ -198,52 +166,23 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 py-14 sm:py-16"
+      className="scroll-mt-24 pt-14 sm:pt-16"
     >
-      {/* SECTION TITLE */}
-
-      <p
-        className="
-          mb-2 text-xs font-bold
-          tracking-[0.2em]
-          text-brand-600
-          dark:text-brand-300
-        "
-      >
+      <p className="mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300">
         ✦ SKILLS & TECHNOLOGIES
       </p>
 
-      <h2
-        className="
-          mb-6 text-3xl font-semibold
-          tracking-tight text-brand-700
-          dark:text-brand-300
-        "
-      >
+      <h2 className="mb-6 text-3xl font-semibold tracking-tight text-brand-700 dark:text-brand-300">
         Kỹ năng & Công nghệ
       </h2>
 
-      <div
-        className="
-          mb-6 h-1 w-16 rounded-full
-          bg-gradient-to-r
-          from-brand-500 to-pink-300
-        "
-      />
+      <div className="mb-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300" />
 
-      <p
-        className="
-          mb-8 max-w-2xl text-base
-          leading-8 text-slate-600
-          dark:text-slate-300
-        "
-      >
+      <p className="mb-8 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300">
         Những công nghệ, công cụ và kiến thức mình
         đã tiếp cận trong quá trình học tập, nghiên cứu
         và thực hiện các dự án cá nhân.
       </p>
-
-      {/* FILTER BUTTONS */}
 
       <div
         role="group"
@@ -260,9 +199,8 @@ export default function Skills() {
               aria-pressed={isActive}
               onClick={() => setActiveGroup(filter.id)}
               className={`
-                cursor-pointer rounded-full
-                border px-4 py-2
-                text-sm font-medium
+                cursor-pointer rounded-full border
+                px-4 py-2 text-sm font-medium
                 transition-all duration-300
                 ${
                   isActive
@@ -277,20 +215,9 @@ export default function Skills() {
         })}
       </div>
 
-      {/* SKILL CARDS */}
-
-      <div
-        className="
-          grid grid-cols-1 gap-5
-          sm:grid-cols-2
-          lg:grid-cols-3
-        "
-      >
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visibleGroups.map((group) => (
-          <SkillCard
-            key={group.id}
-            group={group}
-          />
+          <SkillCard key={group.id} group={group} />
         ))}
       </div>
 

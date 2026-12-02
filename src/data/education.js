@@ -9,6 +9,7 @@ export const education = [
     status: 'Đã tốt nghiệp',
     current: false,
     icon: 'school',
+    website: 'https://tranbien.edu.vn/',
   },
   {
     id: 'university',
@@ -19,5 +20,6 @@ export const education = [
     status: 'Đang theo học',
     current: true,
     icon: 'university',
+    website: 'https://hcmus.edu.vn/',
   },
 ];
