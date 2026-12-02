@@ -51,7 +51,7 @@ src/lib/        GitHub API utilities
 
 ## Author
 
-Vu Thi Thanh Thao (Vu Thi Thanh Thao)
+Vu Thi Thanh Thao
 
 University of Science - VNU-HCM | Physics Informatics
 
