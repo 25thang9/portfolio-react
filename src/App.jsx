@@ -8,7 +8,12 @@ import ContactForm from './components/ContactForm.jsx';
 import { GitHubRepos } from './components/GitHubRepos.jsx';
 import StarBackground from './components/StarBackground.jsx';
 
+import LanguageProvider from './context/LanguageProvider.jsx';
+import { useLanguage } from './context/LanguageContext.js';
+
 import './index.css';
+
+/* SECTION STYLES */
 
 const sectionLabelClass =
   'mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300';
@@ -19,7 +24,11 @@ const sectionTitleClass =
 const sectionLineClass =
   'mb-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300';
 
-export default function App() {
+/* PORTFOLIO CONTENT */
+
+function PortfolioContent() {
+  const { t } = useLanguage();
+
   return (
     <>
       <StarBackground />
@@ -33,19 +42,19 @@ export default function App() {
           px-4 sm:px-6 lg:px-8
         "
       >
-        {/* GIỚI THIỆU */}
+        {/* HERO */}
 
         <Hero />
 
-        {/* HỌC VẤN */}
+        {/* EDUCATION */}
 
         <Education />
 
-        {/* KỸ NĂNG */}
+        {/* SKILLS */}
 
         <Skills />
 
-        {/* DỰ ÁN */}
+        {/* PROJECTS */}
 
         <ProjectsSection />
 
@@ -60,7 +69,7 @@ export default function App() {
           </p>
 
           <h2 className={sectionTitleClass}>
-            Repo GitHub
+            {t('Repo GitHub', 'GitHub Repositories')}
           </h2>
 
           <div className={sectionLineClass} />
@@ -68,7 +77,7 @@ export default function App() {
           <GitHubRepos username="25thang9" />
         </section>
 
-        {/* LIÊN HỆ */}
+        {/* CONTACT */}
 
         <section
           id="contact"
@@ -79,14 +88,16 @@ export default function App() {
           </p>
 
           <h2 className={sectionTitleClass}>
-            Liên hệ
+            {t('Liên hệ', 'Contact')}
           </h2>
 
           <div className={sectionLineClass} />
 
           <p className="max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300">
-            Bạn có thể gửi thông tin cho mình
-            bằng biểu mẫu bên dưới.
+            {t(
+              'Bạn có thể gửi thông tin cho mình bằng biểu mẫu bên dưới.',
+              'Feel free to get in touch using the form below.'
+            )}
           </p>
 
           <div className="mt-6">
@@ -95,5 +106,15 @@ export default function App() {
         </section>
       </main>
     </>
+  );
+}
+
+/* APP */
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioContent />
+    </LanguageProvider>
   );
 }

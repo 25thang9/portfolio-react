@@ -1,19 +1,44 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ThemeToggle } from './ThemeToggle.jsx';
+import { useLanguage } from '../context/LanguageContext.js';
 
 /* NAVIGATION ITEMS */
 
 const navItems = [
-  { id: 'home', label: 'Giới thiệu' },
-  { id: 'education', label: 'Học vấn' },
-  { id: 'skills', label: 'Kỹ năng' },
-  { id: 'projects', label: 'Dự án' },
-  { id: 'repos', label: 'GitHub' },
-  { id: 'contact', label: 'Liên hệ' },
+  {
+    id: 'home',
+    vi: 'Giới thiệu',
+    en: 'About',
+  },
+  {
+    id: 'education',
+    vi: 'Học vấn',
+    en: 'Education',
+  },
+  {
+    id: 'skills',
+    vi: 'Kỹ năng',
+    en: 'Skills',
+  },
+  {
+    id: 'projects',
+    vi: 'Dự án',
+    en: 'Projects',
+  },
+  {
+    id: 'repos',
+    vi: 'GitHub',
+    en: 'GitHub',
+  },
+  {
+    id: 'contact',
+    vi: 'Liên hệ',
+    en: 'Contact',
+  },
 ];
 
-/* NAVIGATION STYLE */
+/* NAVIGATION STYLES */
 
 const navItemClass = `
   relative rounded-xl px-3 py-2
@@ -36,9 +61,69 @@ const inactiveClass = `
   dark:hover:text-brand-300
 `;
 
+/* LANGUAGE TOGGLE */
+
+function LanguageToggle() {
+  const {
+    language,
+    toggleLanguage,
+    t,
+  } = useLanguage();
+
+  return (
+    <button
+      type="button"
+      onClick={toggleLanguage}
+      aria-label={t(
+        'Chuyển sang tiếng Anh',
+        'Switch to Vietnamese'
+      )}
+      title={t(
+        'Chuyển sang tiếng Anh',
+        'Switch to Vietnamese'
+      )}
+      className="
+        inline-flex cursor-pointer
+        items-center gap-2
+        rounded-lg px-2 py-2
+        text-sm font-bold
+        transition-colors duration-300
+        hover:bg-brand-100
+        dark:hover:bg-brand-900/40
+      "
+    >
+      <span
+        className={
+          language === 'vi'
+            ? 'text-brand-700 dark:text-brand-300'
+            : 'text-slate-400'
+        }
+      >
+        VI
+      </span>
+
+      <span className="text-slate-300 dark:text-slate-600">
+        /
+      </span>
+
+      <span
+        className={
+          language === 'en'
+            ? 'text-brand-700 dark:text-brand-300'
+            : 'text-slate-400'
+        }
+      >
+        EN
+      </span>
+    </button>
+  );
+}
+
 /* HEADER */
 
 export default function Header() {
+  const { t } = useLanguage();
+
   const [activeSection, setActiveSection] =
     useState('home');
 
@@ -86,8 +171,6 @@ export default function Header() {
         }
       });
 
-      /* HANDLE BOTTOM OF PAGE */
-
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 5
@@ -124,7 +207,7 @@ export default function Header() {
     };
   }, []);
 
-  /* CLOSE MOBILE MENU WITH ESCAPE */
+  /* CLOSE MENU WITH ESCAPE */
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -146,7 +229,7 @@ export default function Header() {
     };
   }, []);
 
-  /* HANDLE NAVIGATION */
+  /* NAVIGATION */
 
   function handleNavigation(id) {
     setActiveSection(id);
@@ -200,8 +283,11 @@ export default function Header() {
         {/* DESKTOP NAVIGATION */}
 
         <nav
-          aria-label="Điều hướng chính"
-          className="hidden md:block"
+          aria-label={t(
+            'Điều hướng chính',
+            'Main navigation'
+          )}
+          className="hidden lg:block"
         >
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
@@ -225,24 +311,37 @@ export default function Header() {
                     }
                   `}
                 >
-                  {item.label}
+                  {t(item.vi, item.en)}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* THEME TOGGLE AND MOBILE MENU BUTTON */}
+        {/* LANGUAGE AND THEME */}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+
+          <LanguageToggle />
+
+          <span
+            aria-hidden="true"
+            className="
+              h-5 w-px bg-brand-200
+              dark:bg-brand-800
+            "
+          />
+
           <ThemeToggle />
+
+          {/* MOBILE MENU BUTTON */}
 
           <button
             type="button"
             aria-label={
               menuOpen
-                ? 'Đóng menu'
-                : 'Mở menu'
+                ? t('Đóng menu', 'Close menu')
+                : t('Mở menu', 'Open menu')
             }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -256,7 +355,7 @@ export default function Header() {
               text-brand-700
               transition-all duration-300
               hover:bg-brand-50
-              md:hidden
+              lg:hidden
               dark:border-brand-800
               dark:text-brand-300
               dark:hover:bg-brand-900/40
@@ -293,11 +392,14 @@ export default function Header() {
 
       <nav
         id="mobile-navigation"
-        aria-label="Điều hướng trên điện thoại"
+        aria-label={t(
+          'Điều hướng trên điện thoại',
+          'Mobile navigation'
+        )}
         className={`
           overflow-hidden border-brand-100
           transition-all duration-300
-          md:hidden dark:border-brand-900/50
+          lg:hidden dark:border-brand-900/50
           ${
             menuOpen
               ? 'max-h-96 border-t opacity-100'
@@ -327,7 +429,7 @@ export default function Header() {
                   }
                 `}
               >
-                {item.label}
+                {t(item.vi, item.en)}
               </a>
             </li>
           ))}

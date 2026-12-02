@@ -1,25 +1,4 @@
-
 export const education = [
-  {
-    id: 'high-school',
-    period: '2020 – 2023',
-    school: 'Trường THPT Trấn Biên',
-    location: 'Đồng Nai, Việt Nam',
-    major: null,
-    status: 'Đã tốt nghiệp',
-    current: false,
-    icon: 'school',
-    website: 'https://tranbien.edu.vn/',
-  },
-  {
-    id: 'university',
-    period: '2023 – Hiện tại',
-    school: 'Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM',
-    location: 'TP. Hồ Chí Minh, Việt Nam',
-    major: 'Vật lý Tin học',
-    status: 'Đang theo học',
-    current: true,
-    icon: 'university',
-    website: 'https://hcmus.edu.vn/',
-  },
+  { id: 'high-school', period: '2020 – 2023', periodEn: '2020 – 2023', school: 'Trường THPT Trấn Biên', schoolEn: 'Tran Bien High School', location: 'Đồng Nai, Việt Nam', locationEn: 'Dong Nai, Vietnam', major: null, majorEn: null, status: 'Đã tốt nghiệp', statusEn: 'Graduated', current: false, icon: 'school', website: 'https://tranbien.edu.vn/' },
+  { id: 'university', period: '2023 – Hiện tại', periodEn: '2023 – Present', school: 'Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM', schoolEn: 'University of Science – VNU-HCM', location: 'TP. Hồ Chí Minh, Việt Nam', locationEn: 'Ho Chi Minh City, Vietnam', major: 'Vật lý Tin học', majorEn: 'Physics Informatics', status: 'Đang theo học', statusEn: 'Currently studying', current: true, icon: 'university', website: 'https://hcmus.edu.vn/' },
 ];
