@@ -1,7 +1,6 @@
 
 import { useLanguage } from '../context/LanguageContext.js';
 
-const cvAvailable = false;
 
 const links = {
   github: 'https://github.com/25thang9',
@@ -67,13 +66,6 @@ function FooterIcon({ name }) {
         </>
       )}
 
-      {name === 'download' && (
-        <>
-          <path d="M12 3v12" />
-          <path d="m7 10 5 5 5-5" />
-          <path d="M4 16v4h16v-4" />
-        </>
-      )}
 
       {name === 'location' && (
         <>
@@ -220,20 +212,6 @@ export default function Footer() {
               <FooterIcon name="mail" />
             </a>
 
-            {cvAvailable && (
-              <a
-                href={`${import.meta.env.BASE_URL}cv.pdf`}
-                download="Cinderella-Vu-CV.pdf"
-                title={t('Tải CV', 'Download CV')}
-                aria-label={t(
-                  'Tải CV',
-                  'Download CV'
-                )}
-                className={iconClass}
-              >
-                <FooterIcon name="download" />
-              </a>
-            )}
           </div>
         </div>
 

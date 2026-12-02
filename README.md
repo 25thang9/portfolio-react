@@ -1,16 +1,61 @@
-# React + Vite
+# Personal Portfolio - React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A bilingual personal portfolio by Cinderella Vu, built with React, Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://vttt-portfolio.vercel.app/
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Responsive layout, light and dark themes
+- Vietnamese and English language support
+- Animated star background and typewriter effect
+- Scroll Spy navigation and education timeline
+- Skills filtering, project search, filtering and sorting
+- Project details dialog and favorites saved in LocalStorage
+- Selected repositories from the GitHub REST API
+- Contact form with validation and Formspree integration
+- Toast notifications, footer and back-to-top button
 
-## Expanding the ESLint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React, JavaScript, Vite, Tailwind CSS, GitHub REST API, Formspree and Vercel.
+
+## Getting Started
+
+```bash
+git clone https://github.com/25thang9/portfolio-react.git
+cd portfolio-react
+npm ci
+npm run dev
+```
+
+## Scripts
+
+- `npm run dev`: Start the development server.
+- `npm run lint`: Check source code with ESLint.
+- `npm run build`: Create a production build.
+- `npm run preview`: Preview the production build.
+
+## Project Structure
+
+```text
+public/         Static assets
+src/components/ UI components
+src/context/    Language context
+src/data/       Portfolio data and translations
+src/hooks/      Custom React hooks
+src/lib/        GitHub API utilities
+```
+
+## Author
+
+Cinderella Vu (Vu Thi Thanh Thao)
+
+University of Science - VNU-HCM | Physics Informatics
+
+- GitHub: https://github.com/25thang9
+- LinkedIn: https://www.linkedin.com/in/th%E1%BA%A3o-v%C5%A9-434aa7296/
+
+The contact form on the live website can be used to get in touch.

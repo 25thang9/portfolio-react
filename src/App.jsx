@@ -13,7 +13,6 @@ import BackToTop from './components/BackToTop.jsx';
 import LanguageProvider from './context/LanguageProvider.jsx';
 import { useLanguage } from './context/LanguageContext.js';
 
-import './index.css';
 
 const sectionLabelClass =
   'mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300';
