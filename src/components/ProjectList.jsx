@@ -7,7 +7,7 @@ export default function ProjectList({ projects }) {
 
   if (projects.length === 0) {
     return (
-      <p className="empty-state">
+      <p className="rounded-2xl border border-dashed border-stone-300 bg-white p-6 text-center font-medium text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
         Không có dự án phù hợp.
       </p>
     );
