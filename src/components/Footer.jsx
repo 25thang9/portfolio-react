@@ -1,11 +1,9 @@
 
 import { useLanguage } from '../context/LanguageContext.js';
 
-
 const links = {
   github: 'https://github.com/25thang9',
   linkedin: 'https://www.linkedin.com/in/th%E1%BA%A3o-v%C5%A9-434aa7296/',
-  email: 'vuthithanhthao25@gmail.com',
 };
 
 const iconClass = `
@@ -52,20 +50,6 @@ function FooterIcon({ name }) {
           <path d="M11 21V8h4v2a4 4 0 0 1 7 3v8h-4v-7a2 2 0 0 0-4 0v7Z" />
         </>
       )}
-
-      {name === 'mail' && (
-        <>
-          <rect
-            x="3"
-            y="5"
-            width="18"
-            height="14"
-            rx="2"
-          />
-          <path d="m3 7 9 6 9-6" />
-        </>
-      )}
-
 
       {name === 'location' && (
         <>
@@ -130,7 +114,6 @@ export default function Footer() {
       "
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
         <div
           className="
             flex flex-col items-center
@@ -177,7 +160,6 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-
             <a
               href={links.github}
               target="_blank"
@@ -199,19 +181,6 @@ export default function Footer() {
             >
               <FooterIcon name="linkedin" />
             </a>
-
-            <a
-              href={`mailto:${links.email}`}
-              title={links.email}
-              aria-label={t(
-                'Gửi email',
-                'Send email'
-              )}
-              className={iconClass}
-            >
-              <FooterIcon name="mail" />
-            </a>
-
           </div>
         </div>
 
