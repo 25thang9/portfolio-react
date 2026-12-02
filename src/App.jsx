@@ -7,13 +7,13 @@ import ProjectsSection from './components/ProjectsSection.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import { GitHubRepos } from './components/GitHubRepos.jsx';
 import StarBackground from './components/StarBackground.jsx';
+import Footer from './components/Footer.jsx';
+import BackToTop from './components/BackToTop.jsx';
 
 import LanguageProvider from './context/LanguageProvider.jsx';
 import { useLanguage } from './context/LanguageContext.js';
 
 import './index.css';
-
-/* SECTION STYLES */
 
 const sectionLabelClass =
   'mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300';
@@ -23,8 +23,6 @@ const sectionTitleClass =
 
 const sectionLineClass =
   'mb-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300';
-
-/* PORTFOLIO CONTENT */
 
 function PortfolioContent() {
   const { t } = useLanguage();
@@ -42,23 +40,13 @@ function PortfolioContent() {
           px-4 sm:px-6 lg:px-8
         "
       >
-        {/* HERO */}
-
         <Hero />
-
-        {/* EDUCATION */}
 
         <Education />
 
-        {/* SKILLS */}
-
         <Skills />
 
-        {/* PROJECTS */}
-
         <ProjectsSection />
-
-        {/* GITHUB */}
 
         <section
           id="repos"
@@ -69,15 +57,16 @@ function PortfolioContent() {
           </p>
 
           <h2 className={sectionTitleClass}>
-            {t('Repo GitHub', 'GitHub Repositories')}
+            {t(
+              'Repo GitHub',
+              'GitHub Repositories'
+            )}
           </h2>
 
           <div className={sectionLineClass} />
 
           <GitHubRepos username="25thang9" />
         </section>
-
-        {/* CONTACT */}
 
         <section
           id="contact"
@@ -105,11 +94,13 @@ function PortfolioContent() {
           </div>
         </section>
       </main>
+
+      <Footer />
+
+      <BackToTop />
     </>
   );
 }
-
-/* APP */
 
 export default function App() {
   return (
