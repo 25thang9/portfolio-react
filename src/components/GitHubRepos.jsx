@@ -2,7 +2,7 @@
 import { useRepos } from '../hooks/useRepos.js';
 import { RepoSkeleton } from './RepoSkeleton.jsx';
 
-/* DANH SÁCH REPOSITORY ĐƯỢC HIỂN THỊ */
+/* DANH SÁCH REPOSITORY HIỂN THỊ */
 
 const allowedRepos = [
   'portfolio-react',
@@ -13,9 +13,104 @@ const allowedRepos = [
   'CV',
 ];
 
+/* LIVE DEMO */
+
+const demoLinks = {
+  'portfolio-react': 'https://vttt-portfolio.vercel.app/',
+};
+
+/* MÀU NGÔN NGỮ LẬP TRÌNH */
+
+const languageColors = {
+  JavaScript: '#f1e05a',
+  TypeScript: '#3178c6',
+  Python: '#3572A5',
+  HTML: '#e34c26',
+  CSS: '#563d7c',
+  Java: '#b07219',
+  C: '#555555',
+  'C++': '#f34b7d',
+  'C#': '#178600',
+  MATLAB: '#e16737',
+  PHP: '#4F5D95',
+  SQL: '#e38c00',
+};
+
+/* ICON COMPONENT */
+
+function RepoIcon({ name, className = 'h-5 w-5' }) {
+  const paths = {
+    repo: [
+      'M4 3h16v18H4z',
+      'M8 3v18',
+      'M11 7h5',
+      'M11 11h5',
+    ],
+    code: [
+      'm8 6-6 6 6 6',
+      'm16 6 6 6-6 6',
+      'm14 4-4 16',
+    ],
+    external: [
+      'M13 5h6v6',
+      'm19 5-9 9',
+      'M19 13v6H5V5h6',
+    ],
+    clock: [
+      'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z',
+      'M12 7v5l3 2',
+    ],
+  };
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {paths[name]?.map((path, index) => (
+        <path key={index} d={path} />
+      ))}
+    </svg>
+  );
+}
+
+/* FORMAT DATE */
+
+function formatDate(date) {
+  if (!date) return 'Chưa có thông tin';
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return 'Chưa có thông tin';
+  }
+
+  return new Intl.DateTimeFormat('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(parsedDate);
+}
+
 /* REPOSITORY CARD */
 
 function RepoCard({ repo }) {
+  const languageColor =
+    languageColors[repo.language] || '#a78bfa';
+
+  const demoUrl =
+    demoLinks[repo.name.toLowerCase()] ||
+    repo.homepage;
+
+  const hasDemo =
+    demoUrl && /^https?:\/\//i.test(demoUrl);
+
   return (
     <article
       className="
@@ -34,7 +129,7 @@ function RepoCard({ repo }) {
         motion-reduce:transform-none
       "
     >
-      {/* Decorative glow */}
+      {/* DECORATIVE GLOW */}
 
       <div
         aria-hidden="true"
@@ -47,7 +142,7 @@ function RepoCard({ repo }) {
         "
       />
 
-      {/* Repository icon */}
+      {/* REPOSITORY ICON */}
 
       <div className="relative mb-4 flex items-center justify-between">
         <div
@@ -59,21 +154,10 @@ function RepoCard({ repo }) {
             dark:text-brand-300
           "
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+          <RepoIcon
+            name="repo"
             className="h-6 w-6"
-          >
-            <path d="M4 3h16v18H4z" />
-            <path d="M8 3v18" />
-            <path d="M11 7h5" />
-            <path d="M11 11h5" />
-          </svg>
+          />
         </div>
 
         <span
@@ -89,7 +173,7 @@ function RepoCard({ repo }) {
         </span>
       </div>
 
-      {/* Repository name */}
+      {/* REPOSITORY NAME */}
 
       <h3
         className="
@@ -103,13 +187,13 @@ function RepoCard({ repo }) {
           href={repo.html_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:underline underline-offset-4"
+          className="underline-offset-4 hover:underline"
         >
           {repo.name} ↗
         </a>
       </h3>
 
-      {/* Repository description */}
+      {/* DESCRIPTION */}
 
       <p
         className="
@@ -122,33 +206,58 @@ function RepoCard({ repo }) {
           'Chưa có mô tả cho repository này.'}
       </p>
 
-      {/* Programming language */}
+      {/* PROGRAMMING LANGUAGE */}
 
-      <div className="relative mt-auto flex flex-wrap gap-2">
+      <div className="relative mt-auto">
         {repo.language && (
           <span
             className="
-              rounded-full border
-              border-brand-200
+              inline-flex items-center gap-2
+              rounded-full border border-brand-100
               bg-brand-50 px-3 py-1.5
-              text-xs font-semibold
-              text-brand-700
-              dark:border-brand-800
-              dark:bg-brand-900/30
-              dark:text-brand-300
+              text-xs font-medium
+              text-slate-700
+              dark:border-brand-800/50
+              dark:bg-brand-900/25
+              dark:text-slate-200
             "
           >
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{
+                backgroundColor: languageColor,
+              }}
+            />
+
             {repo.language}
           </span>
         )}
+
+        {/* LAST UPDATED */}
+
+        <div
+          className="
+            mt-4 flex items-center gap-2
+            text-xs text-slate-500
+            dark:text-slate-400
+          "
+        >
+          <RepoIcon
+            name="clock"
+            className="h-4 w-4 shrink-0"
+          />
+
+          Cập nhật: {formatDate(repo.updated_at)}
+        </div>
       </div>
 
-      {/* View source code */}
+      {/* SOURCE CODE AND LIVE DEMO */}
 
       <div
         className="
-          relative mt-5 border-t
-          border-brand-100 pt-4
+          relative mt-5 flex flex-wrap
+          items-center justify-between gap-3
+          border-t border-brand-100 pt-4
           dark:border-brand-900/60
         "
       >
@@ -166,23 +275,34 @@ function RepoCard({ repo }) {
             dark:hover:text-pink-300
           "
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="h-5 w-5"
-          >
-            <path d="m8 6-6 6 6 6" />
-            <path d="m16 6 6 6-6 6" />
-            <path d="m14 4-4 16" />
-          </svg>
+          <RepoIcon name="code" />
 
-          Xem mã nguồn →
+          Xem mã nguồn
         </a>
+
+        {hasDemo && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              inline-flex items-center gap-2
+              text-sm font-semibold
+              text-brand-700
+              transition-colors
+              hover:text-pink-600
+              dark:text-brand-300
+              dark:hover:text-pink-300
+            "
+          >
+            Live Demo
+
+            <RepoIcon
+              name="external"
+              className="h-4 w-4"
+            />
+          </a>
+        )}
       </div>
     </article>
   );
@@ -197,13 +317,13 @@ export function GitHubRepos({ username }) {
     error,
   } = useRepos(username);
 
-  /* Loading state */
+  /* LOADING */
 
   if (loading) {
     return <RepoSkeleton />;
   }
 
-  /* Error state */
+  /* ERROR */
 
   if (error) {
     return (
@@ -218,52 +338,64 @@ export function GitHubRepos({ username }) {
         "
       >
         Không thể tải dữ liệu GitHub.
-        Vui lòng thử lại sau.
+        Vui lòng tải lại trang sau.
       </div>
     );
   }
 
-  /* FILTER ALLOWED REPOSITORIES */
+  /* FILTER REPOSITORIES */
 
   const visibleRepos = allowedRepos
     .map((name) =>
       repos.find(
         (repo) =>
-          repo.name.toLowerCase() === name.toLowerCase()
-          && !repo.private
+          repo.name.toLowerCase() ===
+            name.toLowerCase() &&
+          !repo.private
       )
     )
     .filter(Boolean);
 
-  /* Empty state */
-
-  if (visibleRepos.length === 0) {
-    return (
-      <p className="text-slate-500 dark:text-slate-400">
-        Chưa có repository được chọn để hiển thị.
-      </p>
-    );
-  }
-
   return (
     <div>
-      {/* Repository list */}
+      {/* DESCRIPTION */}
 
-      <div
+      <p
         className="
-          grid grid-cols-1 gap-5
-          sm:grid-cols-2 lg:grid-cols-3
+          mb-8 max-w-2xl text-base leading-8
+          text-slate-600 dark:text-slate-300
         "
       >
-        {visibleRepos.map((repo) => (
-          <RepoCard
-            key={repo.id}
-            repo={repo}
-          />
-        ))}
-      </div>
+        Những repository trong quá trình học tập,
+        nghiên cứu và phát triển phần mềm của mình.
+      </p>
 
-      {/* VIEW GITHUB PROFILE */}
+      {/* REPOSITORY LIST */}
+
+      {visibleRepos.length > 0 ? (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleRepos.map((repo) => (
+            <RepoCard
+              key={repo.id}
+              repo={repo}
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          className="
+            rounded-2xl border border-dashed
+            border-brand-200 p-8 text-center
+            text-slate-500
+            dark:border-brand-800
+            dark:text-slate-400
+          "
+        >
+          Chưa có repository để hiển thị.
+        </div>
+      )}
+
+      {/* GITHUB PROFILE */}
 
       <div className="mt-7 flex justify-center">
         <a
@@ -285,7 +417,12 @@ export function GitHubRepos({ username }) {
             dark:hover:bg-brand-900/40
           "
         >
-          Xem trang GitHub cá nhân ↗
+          Xem trang GitHub cá nhân
+
+          <RepoIcon
+            name="external"
+            className="h-4 w-4"
+          />
         </a>
       </div>
     </div>

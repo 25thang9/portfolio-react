@@ -10,11 +10,14 @@ import StarBackground from './components/StarBackground.jsx';
 
 import './index.css';
 
+const sectionLabelClass =
+  'mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300';
+
 const sectionTitleClass =
   'mb-6 text-3xl font-semibold tracking-tight text-brand-700 dark:text-brand-300';
 
 const sectionLineClass =
-  'mb-8 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300';
+  'mb-6 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-pink-300';
 
 export default function App() {
   return (
@@ -38,7 +41,7 @@ export default function App() {
 
         <Education />
 
-        {/* KỸ NĂNG & CÔNG NGHỆ */}
+        {/* KỸ NĂNG */}
 
         <Skills />
 
@@ -52,6 +55,10 @@ export default function App() {
           id="repos"
           className="scroll-mt-24 pt-14 sm:pt-16"
         >
+          <p className={sectionLabelClass}>
+            ✦ GITHUB REPOSITORIES
+          </p>
+
           <h2 className={sectionTitleClass}>
             Repo GitHub
           </h2>
@@ -67,6 +74,10 @@ export default function App() {
           id="contact"
           className="scroll-mt-24 py-14 sm:py-16"
         >
+          <p className={sectionLabelClass}>
+            ✦ CONTACT
+          </p>
+
           <h2 className={sectionTitleClass}>
             Liên hệ
           </h2>
