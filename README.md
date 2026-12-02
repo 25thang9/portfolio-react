@@ -1,6 +1,6 @@
 # Personal Portfolio - React
 
-A bilingual personal portfolio by Cinderella Vu, built with React, Vite and Tailwind CSS.
+A bilingual personal portfolio by Vu Thi Thanh Thao, built with React, Vite and Tailwind CSS.
 
 ## Live Demo
 
@@ -51,7 +51,7 @@ src/lib/        GitHub API utilities
 
 ## Author
 
-Cinderella Vu (Vu Thi Thanh Thao)
+Vu Thi Thanh Thao (Vu Thi Thanh Thao)
 
 University of Science - VNU-HCM | Physics Informatics
 

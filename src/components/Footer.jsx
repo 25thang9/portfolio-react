@@ -114,7 +114,7 @@ export default function Footer() {
 
   const name = t(
     'Vũ Thị Thanh Thảo',
-    'Cinderella Vu'
+    'Vu Thi Thanh Thao'
   );
 
   const year = new Date().getFullYear();

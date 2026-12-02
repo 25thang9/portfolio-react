@@ -5,7 +5,7 @@ const roles = ['Robotics & AI Research', 'Machine Learning', 'Reinforcement Lear
 
 export default function Hero() {
   const { t } = useLanguage();
-  const name = t('Vũ Thị Thanh Thảo', 'Cinderella Vu');
+  const name = t('Vũ Thị Thanh Thảo', 'Vu Thi Thanh Thao');
   return (
     <section id="home" className="scroll-mt-24 pt-6">
       <div className="relative overflow-hidden rounded-[2rem] border border-brand-200 bg-white/90 p-7 shadow-sm sm:p-10 lg:p-12 dark:border-brand-900/60 dark:bg-slate-900/85">
