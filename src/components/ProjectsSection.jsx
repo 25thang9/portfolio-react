@@ -1,8 +1,11 @@
 
 import { useMemo, useState } from 'react';
 import { projects } from '../data/projects.js';
+import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import TagFilter from './TagFilter.jsx';
 import ProjectList from './ProjectList.jsx';
+
+/* NORMALIZE VIETNAMESE TEXT */
 
 function normalizeText(text = '') {
   return text
@@ -13,14 +16,20 @@ function normalizeText(text = '') {
     .trim();
 }
 
+/* TECHNOLOGY TAGS */
+
 const tags = [
-  ...new Set(projects.flatMap((project) => project.tags)),
+  ...new Set(
+    projects.flatMap((project) => project.tags)
+  ),
 ].sort((a, b) => a.localeCompare(b));
+
+/* INPUT STYLE */
 
 const inputClass = `
   w-full rounded-xl
   border border-brand-200
-  bg-white px-4 py-3
+  bg-white py-3
   text-sm text-slate-700
   outline-none
   transition-all duration-300
@@ -32,12 +41,57 @@ const inputClass = `
   dark:focus:border-brand-500
 `;
 
+/* HEART ICON */
+
+function HeartIcon({ filled = false }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={filled ? 'currentColor' : 'none'}
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="h-5 w-5"
+    >
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+    </svg>
+  );
+}
+
+/* PROJECTS SECTION */
+
 export default function ProjectsSection() {
   const [search, setSearch] = useState('');
   const [activeTag, setActiveTag] = useState('all');
   const [sortOrder, setSortOrder] = useState('default');
 
-  /* Search, filter and sort */
+  const [favoritesOnly, setFavoritesOnly] =
+    useState(false);
+
+  /* SAVE FAVORITES TO LOCAL STORAGE */
+
+  const [favoriteIds, setFavoriteIds] =
+    useLocalStorage('portfolio-favorite-projects', []);
+
+  /* ADD OR REMOVE FAVORITE */
+
+  function toggleFavorite(projectId) {
+    setFavoriteIds((previous) =>
+      previous.includes(projectId)
+        ? previous.filter((id) => id !== projectId)
+        : [...previous, projectId]
+    );
+  }
+
+  /* COUNT FAVORITE PROJECTS */
+
+  const favoriteCount = projects.filter((project) =>
+    favoriteIds.includes(project.id)
+  ).length;
+
+  /* SEARCH, FILTER AND SORT */
 
   const shownProjects = useMemo(() => {
     const keywords = normalizeText(search)
@@ -61,7 +115,15 @@ export default function ProjectsSection() {
         activeTag === 'all' ||
         project.tags.includes(activeTag);
 
-      return matchesSearch && matchesTag;
+      const matchesFavorite =
+        !favoritesOnly ||
+        favoriteIds.includes(project.id);
+
+      return (
+        matchesSearch &&
+        matchesTag &&
+        matchesFavorite
+      );
     });
 
     if (sortOrder === 'az') {
@@ -77,25 +139,38 @@ export default function ProjectsSection() {
     }
 
     return filtered;
-  }, [search, activeTag, sortOrder]);
+  }, [
+    search,
+    activeTag,
+    sortOrder,
+    favoritesOnly,
+    favoriteIds,
+  ]);
 
-  const resetFilters = () => {
+  /* RESET FILTERS */
+
+  function resetFilters() {
     setSearch('');
     setActiveTag('all');
     setSortOrder('default');
-  };
+    setFavoritesOnly(false);
+  }
 
   const hasFilters =
     search !== '' ||
     activeTag !== 'all' ||
-    sortOrder !== 'default';
+    sortOrder !== 'default' ||
+    favoritesOnly;
+
+  const noFavorites =
+    favoritesOnly && favoriteCount === 0;
 
   return (
     <section
       id="projects"
       className="scroll-mt-24 pt-14 sm:pt-16"
     >
-      {/* Section title */}
+      {/* SECTION TITLE */}
 
       <p className="mb-2 text-xs font-bold tracking-[0.2em] text-brand-600 dark:text-brand-300">
         ✦ MY PROJECTS
@@ -112,7 +187,7 @@ export default function ProjectsSection() {
         trong quá trình học tập, nghiên cứu và thực hành.
       </p>
 
-      {/* Search and sort panel */}
+      {/* SEARCH AND FILTER PANEL */}
 
       <div
         className="
@@ -125,7 +200,7 @@ export default function ProjectsSection() {
       >
         <div className="grid gap-4 sm:grid-cols-[1fr_190px]">
 
-          {/* Search input */}
+          {/* SEARCH INPUT */}
 
           <div>
             <label
@@ -149,7 +224,10 @@ export default function ProjectsSection() {
                 "
               >
                 <circle cx="11" cy="11" r="7" />
-                <path d="m16 16 5 5" strokeLinecap="round" />
+                <path
+                  d="m16 16 5 5"
+                  strokeLinecap="round"
+                />
               </svg>
 
               <input
@@ -185,7 +263,7 @@ export default function ProjectsSection() {
             </div>
           </div>
 
-          {/* Sort select */}
+          {/* SORT SELECT */}
 
           <div>
             <label
@@ -201,7 +279,7 @@ export default function ProjectsSection() {
               onChange={(event) =>
                 setSortOrder(event.target.value)
               }
-              className={`${inputClass} cursor-pointer`}
+              className={`${inputClass} cursor-pointer px-4`}
             >
               <option value="default">Mặc định</option>
               <option value="az">Tên A – Z</option>
@@ -210,7 +288,7 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Technology filter */}
+        {/* TECHNOLOGY FILTER */}
 
         <div className="mt-5 border-t border-brand-100 pt-5 dark:border-brand-900/50">
           <p className="mb-3 text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -225,19 +303,59 @@ export default function ProjectsSection() {
         </div>
       </div>
 
-      {/* Search results */}
+      {/* FAVORITE FILTER AND RESULTS */}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p
-          aria-live="polite"
-          className="text-sm text-slate-500 dark:text-slate-400"
-        >
-          Hiển thị{' '}
-          <strong className="text-brand-700 dark:text-brand-300">
-            {shownProjects.length}/{projects.length}
-          </strong>
-          {' '}dự án
-        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() =>
+              setFavoritesOnly((previous) => !previous)
+            }
+            className={`
+              inline-flex cursor-pointer
+              items-center gap-2
+              rounded-xl border px-4 py-2.5
+              text-sm font-semibold
+              transition-all duration-300
+              ${
+                favoritesOnly
+                  ? 'border-pink-400 bg-pink-100 text-pink-700 dark:border-pink-700 dark:bg-pink-900/40 dark:text-pink-300'
+                  : 'border-brand-200 bg-white text-brand-700 hover:border-pink-400 hover:text-pink-600 dark:border-brand-800 dark:bg-slate-900 dark:text-brand-300 dark:hover:border-pink-500'
+              }
+            `}
+          >
+            <HeartIcon filled={favoritesOnly} />
+
+            Yêu thích
+
+            <span
+              className="
+                rounded-full bg-brand-100
+                px-2 py-0.5 text-xs
+                text-brand-700
+                dark:bg-brand-900/50
+                dark:text-brand-200
+              "
+            >
+              {favoriteCount}
+            </span>
+          </button>
+
+          <p
+            aria-live="polite"
+            className="text-sm text-slate-500 dark:text-slate-400"
+          >
+            Hiển thị{' '}
+            <strong className="text-brand-700 dark:text-brand-300">
+              {shownProjects.length}/{projects.length}
+            </strong>
+            {' '}dự án
+          </p>
+        </div>
 
         {hasFilters && (
           <button
@@ -257,11 +375,18 @@ export default function ProjectsSection() {
         )}
       </div>
 
-      {/* Project list or empty state */}
+      {/* PROJECT LIST */}
 
       {shownProjects.length > 0 ? (
-        <ProjectList projects={shownProjects} />
+        <ProjectList
+          projects={shownProjects}
+          favoriteIds={favoriteIds}
+          onToggleFavorite={toggleFavorite}
+        />
       ) : (
+
+        /* EMPTY STATE */
+
         <div
           className="
             flex flex-col items-center
@@ -282,27 +407,46 @@ export default function ProjectsSection() {
               dark:text-brand-300
             "
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="h-10 w-10"
-            >
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15 15 6 6" />
-              <path d="m8 8 4 4M12 8l-4 4" />
-            </svg>
+            {noFavorites ? (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="h-10 w-10"
+              >
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                aria-hidden="true"
+                className="h-10 w-10"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+                <path d="m8 8 4 4M12 8l-4 4" />
+              </svg>
+            )}
           </div>
 
           <h3 className="mb-2 text-xl font-bold text-slate-800 dark:text-slate-100">
-            Không tìm thấy dự án
+            {noFavorites
+              ? 'Chưa có dự án yêu thích'
+              : 'Không tìm thấy dự án'}
           </h3>
 
           <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
-            Hãy thử từ khóa hoặc bộ lọc khác.
+            {noFavorites
+              ? 'Bấm vào trái tim trên dự án để lưu lại.'
+              : 'Hãy thử từ khóa hoặc bộ lọc khác.'}
           </p>
 
           <button

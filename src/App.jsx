@@ -1,8 +1,8 @@
 
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import Skills from './components/Skills.jsx';
 import Education from './components/Education.jsx';
+import Skills from './components/Skills.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import { GitHubRepos } from './components/GitHubRepos.jsx';
@@ -30,23 +30,23 @@ export default function App() {
           px-4 sm:px-6 lg:px-8
         "
       >
-        {/* HERO */}
+        {/* GIỚI THIỆU */}
 
         <Hero />
 
-        {/* SKILLS */}
-
-        <Skills />
-
-        {/* EDUCATION */}
+        {/* HỌC VẤN */}
 
         <Education />
 
-        {/* PROJECTS */}
+        {/* KỸ NĂNG & CÔNG NGHỆ */}
+
+        <Skills />
+
+        {/* DỰ ÁN */}
 
         <ProjectsSection />
 
-        {/* GITHUB REPOSITORIES */}
+        {/* GITHUB */}
 
         <section
           id="repos"
@@ -61,7 +61,7 @@ export default function App() {
           <GitHubRepos username="25thang9" />
         </section>
 
-        {/* CONTACT */}
+        {/* LIÊN HỆ */}
 
         <section
           id="contact"
